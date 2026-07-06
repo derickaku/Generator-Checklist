@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKU 800 kVA Generator Inspection Checklist</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #222;
+    font-size: 14px;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: #1a3a5c;
+    color: white;
+    padding: 16px;
+    text-align: center;
+  }
+  .header .org { font-size: 10px; letter-spacing: 2px; color: #a8c4d8; text-transform: uppercase; margin-bottom: 3px; }
+  .header h1  { font-size: 16px; font-weight: 700; }
+  .header .sub { font-size: 11px; color: #a8c4d8; margin-top: 2px; }
+
+  .form-body { padding: 14px 16px 100px; }
+
+  /* ── Info card ── */
+  .info-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .info-card-header {
+    background: #1a3a5c;
+    color: white;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+
+  .info-field label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .info-field input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: inherit;
+  }
+
+  .info-field input:focus { outline: none; border-color: #1a3a5c; }
+  .info-field.full { grid-column: 1 / -1; }
+
+  /* ── Section ── */
+  .section {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .section-header .section-badge {
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-header .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    flex: 1;
+  }
+
+  .section-header .section-progress {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+  }
+
+  .section-header .toggle-icon {
+    font-size: 12px;
+    color: #aaa;
+    transition: transform 0.2s;
+  }
+
+  .section-header.collapsed .toggle-icon { transform: rotate(-90deg); }
+
+  .section-body { border-top: 1px solid #eee; }
+  .section-body.hidden { display: none; }
+
+  /* ── Check item ── */
+  .check-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .check-item:last-child { border-bottom: none; }
+
+  .check-num {
+    font-size: 11px;
+    color: #aaa;
+    width: 20px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .check-label {
+    flex: 1;
+    font-size: 13px;
+    color: #222;
+    line-height: 1.4;
+  }
+
+  .check-label .requirement {
+    font-size: 11px;
+    color: #888;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .check-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .check-btn {
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    border: 1.5px solid #ddd;
+    background: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+  }
+
+  .check-btn.pass.active  { background: #e8f5e9; border-color: #2e7d32; }
+  .check-btn.fail.active  { background: #ffebee; border-color: #c62828; }
+  .check-btn.na.active    { background: #f5f5f5; border-color: #888; }
+
+  /* ── Remarks ── */
+  .remarks-row {
+    padding: 0 14px 10px 44px;
+    display: block;
+  }
+  .remarks-row.show { display: block; }
+  .remarks-row textarea {
+    width: 100%;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-size: 12px;
+    font-family: inherit;
+    resize: none;
+    height: 46px;
+    background: #fff;
+  }
+  .remarks-row textarea:focus { outline: none; border-color: #1a3a5c; }
+  .remark-select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: inherit;
+    background: #f9f9f9;
+    color: #333;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231a3a5c' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    cursor: pointer;
+  }
+  .remark-select:focus { outline: none; border-color: #1a3a5c; }
+
+  /* ── Electrical readings ── */
+  .reading-item {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .reading-item:last-child { border-bottom: none; }
+  .reading-label { flex: 1; font-size: 13px; }
+  .reading-req { font-size: 11px; color: #888; }
+  .reading-input {
+    width: 90px;
+    padding: 7px 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: monospace;
+    text-align: center;
+    color: #1a3a5c;
+    font-weight: 600;
+  }
+  .reading-input:focus { outline: none; border-color: #1a3a5c; }
+  .reading-unit { font-size: 11px; color: #888; width: 30px; }
+
+  /* ── Defects table ── */
+  .defect-row {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+    display: grid;
+    grid-template-columns: 24px 1fr 80px;
+    gap: 8px;
+    align-items: start;
+  }
+  .defect-row:last-child { border-bottom: none; }
+  .defect-num { font-size: 12px; color: #aaa; padding-top: 8px; }
+  .defect-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: inherit;
+  }
+  .defect-input:focus { outline: none; border-color: #1a3a5c; }
+  .defect-priority {
+    padding: 7px 10px;
+    border: 1.5px solid #ccc;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: inherit;
+    appearance: none;
+  }
+
+  /* ── Progress bar ── */
+  .progress-wrap { background: #dde3ea; height: 4px; }
+  .progress-fill { height: 4px; background: #2e7d32; width: 0%; transition: width 0.3s; }
+
+  /* ── Bottom bar ── */
+  .bottom-bar {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    padding: 10px 16px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .print-btn {
+    flex: 1;
+    padding: 13px;
+    background: #fff;
+    color: #1a3a5c;
+    border: 1.5px solid #1a3a5c;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .submit-btn {
+    flex: 2;
+    padding: 13px;
+    background: #1a3a5c;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* ══════════════════════════════════════
+     PRINT STYLES
+  ══════════════════════════════════════ */
+  @media print {
+    body { background: white; font-size: 11px; }
+    .header { background: #1a3a5c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 10px; }
+    .bottom-bar { display: none; }
+    .form-body { padding: 8px; }
+    .progress-wrap { display: none; }
+    .section { break-inside: avoid; border: 1px solid #ccc; margin-bottom: 8px; }
+    .section-header { background: #f0f5fa !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-body.hidden { display: block !important; }
+    .toggle-icon { display: none; }
+    .check-btn { width: 28px; height: 28px; font-size: 13px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .check-btn.pass.active { background: #e8f5e9 !important; }
+    .check-btn.fail.active { background: #ffebee !important; }
+    .remarks-row { display: block !important; }
+    .remarks-row textarea { background: #fff !important; border: 1px solid #ccc !important; height: 30px; }
+    .info-field input { border: 1px solid #ccc; }
+    .reading-input { border: 1px solid #ccc; }
+    .defect-input { border: 1px solid #ccc; }
+    .section-progress { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    /* Print header */
+    .print-header { display: block !important; }
+    .section-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  .print-header { display: none; }
+
+  /* Section colours */
+  .sec-a .section-badge, .sec-a .section-header { background: #1a3a5c; color: white; }
+  .sec-b .section-badge, .sec-b .section-header { background: #155724; color: white; }
+  .sec-c .section-badge, .sec-c .section-header { background: #7b1fa2; color: white; }
+  .sec-d .section-badge, .sec-d .section-header { background: #e65100; color: white; }
+  .sec-e .section-badge, .sec-e .section-header { background: #01579b; color: white; }
+  .sec-f .section-badge, .sec-f .section-header { background: #b71c1c; color: white; }
+  .sec-g .section-badge, .sec-g .section-header { background: #004d40; color: white; }
+  .sec-h .section-badge, .sec-h .section-header { background: #880e4f; color: white; }
+  .sec-i .section-badge, .sec-i .section-header { background: #3e2723; color: white; }
+  .sec-j .section-badge, .sec-j .section-header { background: #c62828; color: white; }
+
+  .section-header .section-title { color: white; }
+  .section-header .toggle-icon { color: rgba(255,255,255,0.7); }
+
+  .section-progress.good { background: #e8f5e9; color: #2e7d32; }
+  .section-progress.partial { background: #fff8e1; color: #f57f17; }
+  .section-progress.empty { background: #f5f5f5; color: #888; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="org">Aga Khan University Centre — Facilities Management</div>
+  <h1>800 kVA Standby Generator Inspection</h1>
+  <div class="sub">MEP Equipment Checklist — Electrical Technician</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-fill" id="progress-fill"></div>
+</div>
+
+<div class="form-body">
+
+  <!-- ── HEADER INFO ── -->
+  <div class="info-card">
+    <div class="info-card-header">🔧 Inspection Details</div>
+    <div class="info-grid">
+      <div class="info-field">
+        <label>Facility</label>
+        <input type="text" id="facility" placeholder="AKU Centre">
+      </div>
+      <div class="info-field">
+        <label>Generator No.</label>
+        <select class="defect-priority" id="gen-no" style="width:100%;padding:8px 10px;border:1.5px solid #ccc;border-radius:6px;font-size:13px;font-family:inherit;appearance:none;background:#fff;">
+          <option value="">-- Select --</option>
+          <option value="Generator 1">Generator 1</option>
+          <option value="Generator 2">Generator 2</option>
+        </select>
+      </div>
+      <div class="info-field">
+        <label>Make / Model</label>
+        <input type="text" id="make-model" placeholder="e.g. Cummins C800D5">
+      </div>
+      <div class="info-field">
+        <label>Date</label>
+        <input type="date" id="insp-date">
+      </div>
+      <div class="info-field">
+        <label>Inspector</label>
+        <input type="text" id="inspector" placeholder="Your full name">
+      </div>
+      <div class="info-field">
+        <label>Hour Meter Reading</label>
+        <input type="text" id="hour-meter" placeholder="e.g. 8,450 hrs">
+      </div>
+      <div class="info-field">
+        <label>Fuel Level</label>
+        <input type="text" id="fuel-level" placeholder="e.g. 75%">
+      </div>
+      <div class="info-field">
+        <label>Location</label>
+        <input type="text" id="location" placeholder="Generator Room">
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SECTION A ── -->
+  <div class="section sec-a" id="sec-a">
+    <div class="section-header" onclick="toggleSection('a')">
+      <div class="section-badge">A</div>
+      <div class="section-title">Daily / Before Start Checks</div>
+      <span class="section-progress empty" id="prog-a">0/15</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body" id="body-a">
+      <!-- items injected by JS -->
+    </div>
+  </div>
+
+  <!-- ── SECTION B ── -->
+  <div class="section sec-b" id="sec-b">
+    <div class="section-header" onclick="toggleSection('b')">
+      <div class="section-badge">B</div>
+      <div class="section-title">Weekly Inspection</div>
+      <span class="section-progress empty" id="prog-b">0/12</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-b"></div>
+  </div>
+
+  <!-- ── SECTION C ── -->
+  <div class="section sec-c" id="sec-c">
+    <div class="section-header" onclick="toggleSection('c')">
+      <div class="section-badge">C</div>
+      <div class="section-title">Monthly Operational Test</div>
+      <span class="section-progress empty" id="prog-c">0/11</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-c"></div>
+  </div>
+
+  <!-- ── SECTION D ── -->
+  <div class="section sec-d" id="sec-d">
+    <div class="section-header" onclick="toggleSection('d')">
+      <div class="section-badge">D</div>
+      <div class="section-title">Electrical Checks</div>
+      <span class="section-progress empty" id="prog-d">0/8</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-d"></div>
+  </div>
+
+  <!-- ── SECTION E ── -->
+  <div class="section sec-e" id="sec-e">
+    <div class="section-header" onclick="toggleSection('e')">
+      <div class="section-badge">E</div>
+      <div class="section-title">Fuel System Checks</div>
+      <span class="section-progress empty" id="prog-e">0/8</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-e"></div>
+  </div>
+
+  <!-- ── SECTION F ── -->
+  <div class="section sec-f" id="sec-f">
+    <div class="section-header" onclick="toggleSection('f')">
+      <div class="section-badge">F</div>
+      <div class="section-title">Battery System Checks</div>
+      <span class="section-progress empty" id="prog-f">0/6</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-f"></div>
+  </div>
+
+  <!-- ── SECTION G ── -->
+  <div class="section sec-g" id="sec-g">
+    <div class="section-header" onclick="toggleSection('g')">
+      <div class="section-badge">G</div>
+      <div class="section-title">Cooling System Checks</div>
+      <span class="section-progress empty" id="prog-g">0/6</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-g"></div>
+  </div>
+
+  <!-- ── SECTION H ── -->
+  <div class="section sec-h" id="sec-h">
+    <div class="section-header" onclick="toggleSection('h')">
+      <div class="section-badge">H</div>
+      <div class="section-title">Safety Checks</div>
+      <span class="section-progress empty" id="prog-h">0/8</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-h"></div>
+  </div>
+
+  <!-- ── SECTION I ── -->
+  <div class="section sec-i" id="sec-i">
+    <div class="section-header" onclick="toggleSection('i')">
+      <div class="section-badge">I</div>
+      <div class="section-title">Quarterly / Semi-Annual Checks</div>
+      <span class="section-progress empty" id="prog-i">0/9</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-i"></div>
+  </div>
+
+  <!-- ── SECTION J ── -->
+  <div class="section sec-j" id="sec-j">
+    <div class="section-header" onclick="toggleSection('j')">
+      <div class="section-badge">J</div>
+      <div class="section-title">Defects & Corrective Actions</div>
+      <span class="section-progress empty" id="prog-j">—</span>
+      <span class="toggle-icon">▼</span>
+    </div>
+    <div class="section-body hidden" id="body-j"></div>
+  </div>
+
+  <div style="height:20px;"></div>
+</div>
+
+<!-- Bottom bar -->
+<div class="bottom-bar">
+  <button class="print-btn" onclick="printChecklist()">🖨 Print</button>
+  <button class="submit-btn" onclick="submitChecklist()">✔ Submit Report</button>
+</div>
+
+<script>
+// ── Checklist data
+var sections = {
+  a: {
+    title: "Daily / Before Start Checks",
+    items: [
+      "Generator room is clean and accessible",
+      "No oil leaks observed",
+      "No fuel leaks observed",
+      "No coolant leaks observed",
+      "Fuel level adequate (>50%)",
+      "Engine oil level within range",
+      "Coolant level within range",
+      "Battery charger operational",
+      "Battery terminals clean and tight",
+      "Air intake unobstructed",
+      "Exhaust system intact",
+      "Emergency stop button accessible",
+      "Control panel is healthy (No alarms)",
+      "Room ventilation operational",
+      "Fire extinguisher available and valid"
+    ]
+  },
+  b: {
+    title: "Weekly Inspection",
+    items: [
+      "Conduct no-load test run (15–30 min)",
+      "Verify engine oil pressure",
+      "Verify coolant temperature",
+      "Verify battery charging voltage",
+      "Check engine vibration levels",
+      "Check unusual noises",
+      "Check exhaust smoke condition",
+      "Verify ATS communication healthy",
+      "Check fuel transfer pumps",
+      "Check fuel tank level indicators",
+      "Check generator room lighting",
+      "Check housekeeping standards"
+    ]
+  },
+  c: {
+    title: "Monthly Operational Test",
+    items: [
+      "Simulate mains failure",
+      "Generator auto-starts",
+      "ATS transfers load successfully",
+      "Generator accepts load smoothly",
+      "Frequency stable at 50 Hz",
+      "Voltage stable at 415V ±5%",
+      "Engine temperature normal",
+      "Oil pressure normal",
+      "ATS re-transfers after utility restoration",
+      "Generator cool-down cycle complete",
+      "Event logged in maintenance register"
+    ]
+  },
+  e: {
+    title: "Fuel System Checks",
+    items: [
+      "Main tank fuel level adequate",
+      "Day tank fuel level adequate",
+      "Fuel transfer pump operational",
+      "Fuel filters condition acceptable",
+      "Water contamination checked",
+      "Fuel leak inspection completed",
+      "Fuel lines secure",
+      "Fuel tank vents clear"
+    ]
+  },
+  f: {
+    title: "Battery System Checks",
+    items: [
+      "Battery voltage acceptable",
+      "Electrolyte level acceptable (if applicable)",
+      "Charger operational",
+      "Battery terminals clean",
+      "Terminal connections tight",
+      "Battery rack condition acceptable"
+    ]
+  },
+  g: {
+    title: "Cooling System Checks",
+    items: [
+      "Coolant level correct",
+      "Radiator condition good",
+      "Hoses intact",
+      "Fan belts tension acceptable",
+      "Cooling fan operational",
+      "No coolant leakage"
+    ]
+  },
+  h: {
+    title: "Safety Checks",
+    items: [
+      "Emergency stop functional",
+      "Fire extinguishers available",
+      "Fire suppression system operational",
+      "Generator room signage in place",
+      "Earthing system intact",
+      "Access control operational",
+      "Spill kit available",
+      "Room free from combustible materials"
+    ]
+  },
+  i: {
+    title: "Quarterly / Semi-Annual Checks",
+    items: [
+      "Load bank test conducted",
+      "Fuel quality analysis",
+      "Thermographic scan completed",
+      "Alternator insulation resistance test",
+      "Earth resistance test",
+      "ATS preventive maintenance",
+      "Generator breaker maintenance",
+      "Engine belts inspected/replaced",
+      "Battery capacity test conducted"
+    ]
+  }
+};
+
+var statuses = {};
+
+// ── Common remarks options
+var commonRemarks = [
+  "-- Select remark --",
+  "✅ Checked and found satisfactory",
+  "✅ Within normal operating range",
+  "✅ No issues observed",
+  "✅ Clean and in good condition",
+  "✅ Tested and functioning correctly",
+  "⚠ Monitored — no action required",
+  "⚠ Minor issue noted — monitoring",
+  "⚠ Nearing service limit — schedule maintenance",
+  "🔧 Topped up / replenished",
+  "🔧 Cleaned and serviced on site",
+  "🔧 Reset and tested — now operational",
+  "🔧 Job card raised — pending action",
+  "🔧 Reported to engineer",
+  "🔧 Repaired on site — now OK",
+  "❌ Out of service — escalated to supervisor",
+  "❌ Requires immediate attention",
+  "Other — see notes below"
+];
+
+function buildRemarkSelect(id) {
+  var opts = commonRemarks.map(function(r, i) {
+    return '<option value="' + (i === 0 ? '' : r) + '">' + r + '</option>';
+  }).join('');
+  return '<select class="remark-select" id="sel-' + id + '" onchange="handleRemarkSelect(\'' + id + '\')">' + opts + '</select>';
+}
+
+function handleRemarkSelect(id) {
+  var sel = document.getElementById('sel-' + id);
+  var txt = document.getElementById('txt-' + id);
+  if (sel && txt) {
+    if (sel.value === 'Other — see notes below') {
+      txt.style.display = 'block';
+      txt.focus();
+    } else {
+      txt.style.display = 'none';
+    }
+  }
+}
+
+// ── Build standard check sections
+function buildSection(key) {
+  var body = document.getElementById('body-' + key);
+  if (!body || !sections[key]) return;
+  var html = '';
+  sections[key].items.forEach(function(item, idx) {
+    var id = key + '_' + idx;
+    var opts = commonRemarks.map(function(r, i) {
+      return '<option value="' + (i === 0 ? '' : r) + '">' + r + '</option>';
+    }).join('');
+    html +=
+      '<div class="check-item">' +
+        '<div class="check-num">' + (idx+1) + '</div>' +
+        '<div class="check-label">' + item + '</div>' +
+        '<div class="check-buttons">' +
+          '<button class="check-btn pass" onclick="setCheck(\'' + id + '\',\'pass\',this)" title="Pass">✓</button>' +
+          '<button class="check-btn fail" onclick="setCheck(\'' + id + '\',\'fail\',this)" title="Fail">✗</button>' +
+          '<button class="check-btn na"   onclick="setCheck(\'' + id + '\',\'na\',this)"   title="N/A">—</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="remarks-row show" id="rem-' + id + '">' +
+        '<select class="remark-select" id="sel-' + id + '" onchange="handleRemarkSelect(\'' + id + '\')">' + opts + '</select>' +
+        '<textarea id="txt-' + id + '" placeholder="Additional notes..." style="display:none;margin-top:6px;width:100%;padding:7px 10px;border:1.5px solid #ccc;border-radius:6px;font-size:12px;font-family:inherit;resize:none;height:46px;"></textarea>' +
+      '</div>';
+  });
+  body.innerHTML = html;
+}
+
+// ── Build electrical checks section D
+function buildSectionD() {
+  var body = document.getElementById('body-d');
+  var items = [
+    { label: "Phase Voltage (L-L)", req: "415V ±5%", unit: "V" },
+    { label: "Phase Voltage (L-N)", req: "240V ±5%", unit: "V" },
+    { label: "Frequency",           req: "50 Hz ±1%", unit: "Hz" },
+    { label: "Current Balance",     req: "Within 10%", unit: "%" },
+    { label: "Power Factor",        req: ">0.8", unit: "" },
+    { label: "Earth Continuity",    req: "Verified", unit: "" },
+    { label: "Generator Breaker",   req: "Healthy", unit: "" },
+    { label: "Alternator Cleanliness", req: "Acceptable", unit: "" }
+  ];
+  var html = '';
+  items.forEach(function(item, idx) {
+    var id = 'd_' + idx;
+    html +=
+      '<div class="reading-item">' +
+        '<div class="reading-label">' +
+          item.label +
+          '<span class="reading-req">' + item.req + '</span>' +
+        '</div>' +
+        (item.unit ? '<input type="text" class="reading-input" id="rdg-' + id + '" placeholder="—" oninput="updateProgress()">' : '') +
+        (item.unit ? '<span class="reading-unit">' + item.unit + '</span>' : '') +
+        '<div class="check-buttons">' +
+          '<button class="check-btn pass" onclick="setCheck(\'' + id + '\',\'pass\',this)">✓</button>' +
+          '<button class="check-btn fail" onclick="setCheck(\'' + id + '\',\'fail\',this)">✗</button>' +
+          '<button class="check-btn na"   onclick="setCheck(\'' + id + '\',\'na\',this)">—</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="remarks-row show" id="rem-' + id + '">' +
+        '<select class="remark-select" id="sel-' + id + '" onchange="handleRemarkSelect(\'' + id + '\')">' +
+        commonRemarks.map(function(r,i){return '<option value="'+(i===0?'':r)+'">'+r+'</option>';}).join('') +
+        '</select>' +
+        '<textarea id="txt-' + id + '" placeholder="Additional notes..." style="display:none;margin-top:6px;width:100%;padding:7px 10px;border:1.5px solid #ccc;border-radius:6px;font-size:12px;font-family:inherit;resize:none;height:46px;"></textarea>' +
+      '</div>';
+  });
+  body.innerHTML = html;
+}
+
+// ── Build defects section J
+function buildSectionJ() {
+  var body = document.getElementById('body-j');
+  var html = '<div style="padding:10px 14px;font-size:11px;color:#888;border-bottom:1px solid #eee;">Log any defects found during this inspection</div>';
+  for (var i = 1; i <= 5; i++) {
+    html +=
+      '<div class="defect-row">' +
+        '<div class="defect-num">' + i + '</div>' +
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">' +
+          '<input class="defect-input" id="def-desc-' + i + '" placeholder="Defect description...">' +
+          '<input class="defect-input" id="def-action-' + i + '" placeholder="Action required...">' +
+          '<input class="defect-input" id="def-assigned-' + i + '" placeholder="Assigned to...">' +
+          '<input class="defect-input" id="def-date-' + i + '" type="date">' +
+        '</div>' +
+        '<select class="defect-priority" id="def-pri-' + i + '">' +
+          '<option value="">Priority</option>' +
+          '<option value="High">🔴 High</option>' +
+          '<option value="Medium">🟡 Medium</option>' +
+          '<option value="Low">🟢 Low</option>' +
+        '</select>' +
+      '</div>';
+  }
+  body.innerHTML = html;
+}
+
+// ── Set check status
+function setCheck(id, status, btn) {
+  statuses[id] = status;
+  var parent = btn.closest('.check-buttons');
+  parent.querySelectorAll('.check-btn').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+
+  // Remarks always visible — no toggle needed
+  updateProgress();
+  updateSectionProgress();
+}
+
+// ── Toggle section
+function toggleSection(key) {
+  var body = document.getElementById('body-' + key);
+  var header = body.previousElementSibling;
+  body.classList.toggle('hidden');
+  header.classList.toggle('collapsed');
+}
+
+// ── Update overall progress
+function updateProgress() {
+  var total = 0, filled = 0;
+  Object.keys(sections).forEach(function(k) { total += sections[k].items.length; });
+  total += 8; // section D
+  Object.keys(statuses).forEach(function() { filled++; });
+  var pct = total > 0 ? Math.round((filled/total)*100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+// ── Update section progress badges
+function updateSectionProgress() {
+  Object.keys(sections).forEach(function(k) {
+    var total = sections[k].items.length;
+    var filled = 0;
+    for (var i = 0; i < total; i++) {
+      if (statuses[k + '_' + i]) filled++;
+    }
+    var el = document.getElementById('prog-' + k);
+    if (!el) return;
+    el.textContent = filled + '/' + total;
+    el.className = 'section-progress ' + (filled === total ? 'good' : filled > 0 ? 'partial' : 'empty');
+  });
+
+  // Section D
+  var dTotal = 8, dFilled = 0;
+  for (var i = 0; i < dTotal; i++) { if (statuses['d_' + i]) dFilled++; }
+  var dEl = document.getElementById('prog-d');
+  if (dEl) {
+    dEl.textContent = dFilled + '/' + dTotal;
+    dEl.className = 'section-progress ' + (dFilled === dTotal ? 'good' : dFilled > 0 ? 'partial' : 'empty');
+  }
+}
+
+// ── Print modal
+function printChecklist() {
+  document.getElementById('print-modal').style.display = 'flex';
+}
+
+function closePrintModal() {
+  document.getElementById('print-modal').style.display = 'none';
+}
+
+function confirmPrint() {
+  var selected = [];
+  document.querySelectorAll('.print-check:checked').forEach(function(cb) {
+    selected.push(cb.value);
+  });
+
+  if (selected.length === 0) {
+    alert('Please select at least one section to print.');
+    return;
+  }
+
+  // Hide all sections first
+  document.querySelectorAll('.section').forEach(function(sec) {
+    sec.style.display = 'none';
+  });
+
+  // Show only selected sections and expand them
+  selected.forEach(function(key) {
+    var sec = document.getElementById('sec-' + key);
+    if (sec) {
+      sec.style.display = 'block';
+      var body = document.getElementById('body-' + key);
+      if (body) body.classList.remove('hidden');
+    }
+  });
+
+  // Show all remarks rows
+  document.querySelectorAll('.remarks-row').forEach(function(r) { r.classList.add('show'); });
+
+  closePrintModal();
+  window.print();
+
+  // Restore all sections after print
+  setTimeout(function() {
+    document.querySelectorAll('.section').forEach(function(sec) {
+      sec.style.display = 'block';
+    });
+  }, 1000);
+}
+
+// ── Submit
+function submitChecklist() {
+  var inspector = document.getElementById('inspector').value.trim();
+  if (!inspector) { alert('Please enter the inspector name before submitting.'); return; }
+
+  var fails = Object.keys(statuses).filter(function(k) { return statuses[k] === 'fail'; }).length;
+  var total  = Object.keys(statuses).length;
+
+  alert('✅ Inspection submitted!\n\nInspector: ' + inspector + '\nItems checked: ' + total + '\nFails: ' + fails + '\n\nUse the Print button to generate your paper record.');
+}
+
+// ── Set today's date
+document.getElementById('insp-date').value = new Date().toISOString().split('T')[0];
+
+// ── Build all sections on load
+buildSection('a');
+buildSection('b');
+buildSection('c');
+buildSectionD();
+buildSection('e');
+buildSection('f');
+buildSection('g');
+buildSection('h');
+buildSection('i');
+buildSectionJ();
+updateSectionProgress();
+</script>
+
+<!-- Print Modal -->
+<div id="print-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:white;border-radius:12px;padding:20px;width:90%;max-width:380px;max-height:85vh;overflow-y:auto;">
+    <h3 style="font-size:15px;color:#1a3a5c;margin-bottom:4px;">🖨 Select Sections to Print</h3>
+    <p style="font-size:12px;color:#888;margin-bottom:14px;">Choose which sections to include in the printout</p>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="a" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">A — Daily / Before Start Checks</div><div style="font-size:11px;color:#888;">15 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="b" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">B — Weekly Inspection</div><div style="font-size:11px;color:#888;">12 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="c" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">C — Monthly Operational Test</div><div style="font-size:11px;color:#888;">11 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="d" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">D — Electrical Checks</div><div style="font-size:11px;color:#888;">8 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="e" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">E — Fuel System Checks</div><div style="font-size:11px;color:#888;">8 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="f" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">F — Battery System Checks</div><div style="font-size:11px;color:#888;">6 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="g" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">G — Cooling System Checks</div><div style="font-size:11px;color:#888;">6 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="h" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">H — Safety Checks</div><div style="font-size:11px;color:#888;">8 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="i" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">I — Quarterly / Semi-Annual</div><div style="font-size:11px;color:#888;">9 items</div></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:10px;padding:10px;background:#f8f9fa;border-radius:8px;cursor:pointer;border:1.5px solid #eee;">
+        <input type="checkbox" class="print-check" value="j" style="width:18px;height:18px;">
+        <div><div style="font-size:13px;font-weight:600;">J — Defects & Corrective Actions</div><div style="font-size:11px;color:#888;">5 defect rows</div></div>
+      </label>
+    </div>
+
+    <div style="display:flex;gap:10px;">
+      <button onclick="closePrintModal()" style="flex:1;padding:12px;background:#fff;border:1.5px solid #ccc;border-radius:8px;font-size:13px;cursor:pointer;">Cancel</button>
+      <button onclick="confirmPrint()" style="flex:2;padding:12px;background:#1a3a5c;color:white;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;">🖨 Print Selected</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>
